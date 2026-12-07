@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#15110d">
+<title>תקווה או פחד? הורדת הסרטון</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='4' width='30' height='19' rx='6' fill='%23fff8e8'/%3E%3Cpath d='M10 22h12l-6 8z' fill='%23fff8e8'/%3E%3Crect x='3.500' y='6.500' width='25' height='14' rx='4' fill='%23e8a838'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Rubik;font-weight:800;src:url(rubik-ExtraBold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Rubik;font-weight:500;src:url(rubik-Medium.woff2) format("woff2");font-display:swap}
+:root{--night:#15110d;--cream:#fff8e8;--sand:#f5dba3;--gold1:#f4be54;--gold2:#e29e2c;--ink:#3a2006;--red1:#96221a;--red2:#701210}
+*{box-sizing:border-box;margin:0}
+html{height:100%;background:var(--night)}
+body{min-height:100%;min-height:100dvh;display:grid;place-items:center;padding:6vh 24px;color:#fff;font:500 1.125rem/1.55 Rubik,Arial,sans-serif;text-align:center;overflow-x:hidden}
+#shot{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 2.4s cubic-bezier(.16,.8,.3,1)}
+#shot.on{opacity:1;transform:none}
+main{width:100%;max-width:1100px}
+h1{font-weight:800;font-size:clamp(2.9rem,min(12.2vw,20vh),9.5rem);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--sand);font-size:clamp(1.25rem,min(4.1vw,6.6vh),3rem);line-height:1.3;margin-top:.45em}
+[hidden]{display:none!important}
+section{margin-top:clamp(32px,7vh,84px)}
+/* the button is the name tag that floats over the speakers in the film */
+.tag{position:relative;display:inline-grid;place-items:center;min-width:min(100%,400px);min-height:88px;padding:0 44px;border:5px solid var(--cream);border-radius:24px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);font:800 clamp(1.5rem,5vw,2.125rem)/1 Rubik,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(10,5,2,.5);transition:transform .18s cubic-bezier(.2,.9,.3,1.3)}
+.tag::after{content:"";position:absolute;top:calc(100% + 4px);left:50%;width:38px;height:20px;margin-left:-19px;background:var(--cream);clip-path:polygon(0 0,100% 0,50% 100%)}
+.tag:hover{transform:translateY(-3px)}
+.tag:active{transform:translateY(1px)}
+.tag:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:5px}
+.tag span{position:relative;font-variant-numeric:tabular-nums}
+/* while it downloads the red "fear" tag turns into the gold "hope" one */
+.tag.busy{background:linear-gradient(var(--red1),var(--red2));color:var(--cream);cursor:default;transform:none}
+.tag .fill{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);clip-path:inset(0 0 0 calc(100% - var(--p,0%)));visibility:hidden}
+.tag.busy .fill{visibility:visible}
+.pair{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 40px}
+.one{flex:0 1 400px;min-width:0}
+.one .tag{width:100%;min-width:0;padding:0 20px}
+/* the version for the other device stays quieter */
+.one.other .tag:not(.busy){background:rgba(21,17,13,.72);color:var(--cream)}
+.phone .one.other{order:2}
+.size{margin-top:32px;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.resting .tag:not(.busy){opacity:.45;cursor:default;transform:none}
+.note{margin:26px auto 0;max-width:34em;min-height:3.1em;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.note,.note>*{text-wrap:balance}
+.note>*{display:block}
+.note b{font-weight:500;color:var(--sand)}
+label{display:block;margin-bottom:14px;font-size:1.25rem}
+input{width:min(100%,400px);height:72px;padding:0 16px;border:4px solid var(--sand);border-radius:20px;background:rgba(0,0,0,.45);color:#fff;font:800 1.625rem/1 Rubik,Arial,sans-serif;text-align:center;letter-spacing:.06em;direction:ltr}
+input::placeholder{color:#b9ab93;font-weight:500}
+#code .tag{min-width:0;margin-top:26px;min-height:76px}
+#wrong{margin-top:34px;min-height:1.6em;color:var(--sand)}
+@media (max-height:640px){body{padding-block:24px}section{margin-top:28px}.note{margin-top:18px}.size{margin-top:28px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="shot"></div>
+<main>
+  <h1>תקווה או פחד?</h1>
+  <p class="sub">האמונה הנוצרית בימי הביניים</p>
+  <section id="code" hidden>
+    <form autocomplete="off">
+      <label for="k">כדי להוריד את הסרטון צריך קוד</label>
+      <input id="k" name="k" spellcheck="false" autocapitalize="none" maxlength="20" placeholder="xxxx-xxxx-xxxx">
+      <div><button class="tag" id="open"><span>פתיחה</span></button></div>
+      <p id="wrong" role="alert"></p>
+    </form>
+  </section>
+  <section id="get" hidden>
+    <div class="pair" id="pair">
+      <div class="one" id="pc"><button class="tag"><span class="t">הורדה ללפטופ</span><span class="t fill" aria-hidden="true"></span></button><p class="size"></p></div>
+      <div class="one" id="phone"><button class="tag"><span class="t">הורדה לטלפון</span><span class="t fill" aria-hidden="true"></span></button><p class="size"></p></div>
+    </div>
+    <p class="note" id="note" role="status"></p>
+  </section>
+  <noscript><p class="note">כדי להוריד את הסרטון צריך להפעיל JavaScript בדפדפן.</p></noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id), te=new TextEncoder(), td=new TextDecoder();
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+// a code typed with the keyboard still in Hebrew is understood too
+const HEB='/\'קראטוןםפשדגכעיחלךףזסבהנמצתץ', LAT='qwertyuiopasdfghjkl;zxcvbnm,.';
+const clean=s=>[...s.toLowerCase()].map(c=>{const i=HEB.indexOf(c);return i<0?c:LAT[i]}).join('').replace(/[^a-z0-9]/g,'');
+let key,keySalt,info,code='',busy=false;
+const onPhone=navigator.userAgentData?.mobile??/Android|iPhone|iPod/i.test(navigator.userAgent);
+const V={pc:{again:'להוריד שוב ללפטופ'},phone:{again:'להוריד שוב לטלפון'}};   // what already came down of each version
+
+async function latest(){
+  // always asks the site itself for the newest version, never a saved copy
+  const r=await fetch('latest.json?'+Date.now(),{cache:'no-store'}); if(!r.ok) throw Error('net'); return r.json();
+}
+async function open(buf){
+  const b=new Uint8Array(buf); return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12));
+}
+async function unlock(c){
+  const L=await latest();
+  if(L.salt!==keySalt||c!==code){
+    const base=await crypto.subtle.importKey('raw',te.encode(c),'PBKDF2',false,['deriveKey']);
+    key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un64(L.salt),iterations:L.iter},base,{name:'AES-GCM',length:256},false,['decrypt']); keySalt=L.salt;
+  }
+  let m; try{m=await open(un64(L.info))}catch(e){keySalt=null;throw Error('code')}
+  code=c; return JSON.parse(td.decode(m));
+}
+const mb=n=>Math.round(n/1e6);
+function about(){
+  const d=new Date(info.updated), z={timeZone:'Asia/Jerusalem'};
+  const day=d.toLocaleDateString('he-IL',{...z,day:'numeric',month:'long',year:'numeric'}), h=d.toLocaleTimeString('he-IL',{...z,hour:'2-digit',minute:'2-digit'});
+  $('note').innerHTML=`<b>הגרסה הכי חדשה, מ־${day} בשעה ${h}</b>`;
+  $('pc').querySelector('.size').textContent=`${mb(info.pc.size)} מגה, באיכות הכי גבוהה`;
+  $('phone').querySelector('.size').textContent=`${mb(info.phone.size)} מגה, יורד מהר יותר`;
+}
+function show(i){
+  info=i; $('code').hidden=true; $('get').hidden=false; about();
+  fetch(info.poster).then(r=>r.arrayBuffer()).then(open).then(b=>{const u=URL.createObjectURL(new Blob([b],{type:'image/webp'})),im=new Image;im.onload=()=>{$('shot').style.backgroundImage=`url(${u})`;requestAnimationFrame(()=>$('shot').classList.add('on'))};im.src=u}).catch(()=>{});
+}
+async function part(p,tell){
+  for(let n=0;;n++) try{
+    const r=await fetch(p.f,{cache:'no-store'}); if(!r.ok) throw Error(r.status);
+    const rd=r.body.getReader(), b=new Uint8Array(p.n); let at=0;
+    for(;;){const {done,value}=await rd.read(); if(done)break; b.set(value,at); at+=value.length; tell(at)}
+    if(at!==p.n) throw Error('short');
+    return new Blob([await open(b)]);
+  }catch(e){ if(n>=4) throw e; tell(0); await new Promise(r=>setTimeout(r,900*(n+1))) }
+}
+function save(v){
+  const a=document.createElement('a'); a.href=v.url; a.download=v.file; document.body.append(a); a.click(); a.remove();
+}
+async function get(id){
+  if(busy) return; busy=true; const v=V[id], b=$(id).querySelector('.tag'), label=t=>b.querySelectorAll('.t').forEach(e=>e.textContent=t), fill=u=>b.style.setProperty('--p',(u*100).toFixed(2)+'%');
+  b.classList.add('busy'); $('pair').classList.add('resting'); label('מתחיל…'); fill(0); let awake;
+  try{ awake=await navigator.wakeLock?.request('screen') }catch(e){}   // a phone that goes to sleep would stop the download
+  try{
+    info=await unlock(code); const n=info[id];
+    if(v.id!==n.id){ if(v.url) URL.revokeObjectURL(v.url); Object.assign(v,n,{url:null,done:new Map()}) } else v.parts=n.parts;
+    if(!v.url){
+      const total=n.parts.reduce((s,p)=>s+p.n,0); let before=0;
+      for(const p of n.parts){
+        const tell=k=>{const u=(before+k)/total; fill(u); label(Math.floor(u*100)+'%'); $('note').textContent=`ירדו ${mb(u*n.size)} מתוך ${mb(n.size)} מגה. צריך להשאיר את הדף פתוח עד הסוף.`};
+        if(!v.done.has(p.f)) v.done.set(p.f,await part(p,tell)); before+=p.n;
+      }
+      const f=new Blob(n.parts.map(p=>v.done.get(p.f)),{type:'video/mp4'}); if(f.size!==n.size) throw Error('size'); v.url=URL.createObjectURL(f); v.done.clear();
+    }
+    save(v); label(v.again); $('note').innerHTML=`<b>הסרטון ירד.</b><span>הוא מחכה בתיקיית ההורדות ${onPhone?'בטלפון':'במחשב'}, בשם "${v.file.replace('.mp4','')}".</span>`;
+  }catch(e){ console.error(e); label('להמשיך בהורדה'); $('note').textContent='החיבור לאינטרנט נקטע. לחיצה על הכפתור תמשיך מאותו מקום.' }
+  busy=false; b.classList.remove('busy'); $('pair').classList.remove('resting'); awake?.release().catch(()=>{});
+}
+for(const id of ['pc','phone']) $(id).querySelector('.tag').onclick=()=>get(id);
+$(onPhone?'pc':'phone').classList.add('other'); $('pair').classList.toggle('phone',onPhone);
+addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
+async function enter(c,typed){
+  try{ show(await unlock(c)); if(typed) history.replaceState(null,'','#'+c.replace(/(.{4})(?=.)/g,'$1-')) }
+  catch(e){ $('code').hidden=false; $('wrong').textContent=e.message==='code'?'הקוד לא נכון. כדאי לבדוק אותו ולנסות שוב.':'אין חיבור לאתר. כדאי לבדוק את האינטרנט ולנסות שוב.'; if(!typed) $('k').value=c.replace(/(.{4})(?=.)/g,'$1-') }
+}
+$('code').querySelector('form').onsubmit=async e=>{e.preventDefault(); const c=clean($('k').value); if(!c){$('k').focus();return} $('wrong').textContent='רגע, פותח…'; await enter(c,true)};
+let h=''; try{h=clean(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+if(h) enter(h); else {$('code').hidden=false; $('k').focus()}
+addEventListener('hashchange',()=>{if(!busy)location.reload()});
+</script>
+</body>
+</html>
